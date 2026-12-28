@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: negative control shared slot loses A after B
+ok 1 - negative control shared slot loses A after B
+  ---
+  duration_ms: 2.843357
+  type: 'test'
+  ...
+# Subtest: 100 interleaved session reads retain build
+ok 2 - 100 interleaved session reads retain build
+  ---
+  duration_ms: 27.897065
+  type: 'test'
+  ...
+# Subtest: owner, duplicate and closed session checks
+ok 3 - owner, duplicate and closed session checks
+  ---
+  duration_ms: 2.989633
+  type: 'test'
+  ...
+# Subtest: revision 12.19
+ok 4 - revision 12.19
+  ---
+  duration_ms: 1.578716
+  type: 'test'
+  ...
+# Subtest: revision 12.20
+ok 5 - revision 12.20
+  ---
+  duration_ms: 2.924668
+  type: 'test'
+  ...
+# Subtest: revision 12.21
+ok 6 - revision 12.21
+  ---
+  duration_ms: 0.186877
+  type: 'test'
+  ...
+# Subtest: revision 13.00
+ok 7 - revision 13.00
+  ---
+  duration_ms: 0.146036
+  type: 'test'
+  ...
+# Subtest: ambiguous numeric build rejected
+ok 8 - ambiguous numeric build rejected
+  ---
+  duration_ms: 0.233235
+  type: 'test'
+  ...
+# Subtest: bulk 5242879 bytes -> 204
+ok 9 - bulk 5242879 bytes -> 204
+  ---
+  duration_ms: 234.564155
+  type: 'test'
+  ...
+# Subtest: bulk 5242880 bytes -> 204
+ok 10 - bulk 5242880 bytes -> 204
+  ---
+  duration_ms: 86.875856
+  type: 'test'
+  ...
+# Subtest: bulk 5242881 bytes -> 413
+ok 11 - bulk 5242881 bytes -> 413
+  ---
+  duration_ms: 70.298519
+  type: 'test'
+  ...
+# Subtest: regular 102401 bytes -> 413
+ok 12 - regular 102401 bytes -> 413
+  ---
+  duration_ms: 10.537291
+  type: 'test'
+  ...
+# Subtest: bulk 1 bytes -> 400
+ok 13 - bulk 1 bytes -> 400
+  ---
+  duration_ms: 23.815175
+  type: 'test'
+  ...
+# Subtest: manifest ok
+ok 14 - manifest ok
+  ---
+  duration_ms: 18.923188
+  type: 'test'
+  ...
+# Subtest: manifest down
+ok 15 - manifest down
+  ---
+  duration_ms: 7.184299
+  type: 'test'
+  ...
+# Subtest: manifest slow
+ok 16 - manifest slow
+  ---
+  duration_ms: 105.348386
+  type: 'test'
+  ...
+# Subtest: manifest redirect
+ok 17 - manifest redirect
+  ---
+  duration_ms: 6.911165
+  type: 'test'
+  ...
+# Subtest: manifest bad
+ok 18 - manifest bad
+  ---
+  duration_ms: 3.268136
+  type: 'test'
+  ...
+# Subtest: manifest large
+ok 19 - manifest large
+  ---
+  duration_ms: 5.156429
+  type: 'test'
+  ...
+# Subtest: manifest missing
+ok 20 - manifest missing
+  ---
+  duration_ms: 9.92255
+  type: 'test'
+  ...
+# Subtest: manifest corrupt
+ok 21 - manifest corrupt
+  ---
+  duration_ms: 6.612153
+  type: 'test'
+  ...
+# Subtest: chunk ok
+ok 22 - chunk ok
+  ---
+  duration_ms: 6.314082
+  type: 'test'
+  ...
+# Subtest: chunk down
+ok 23 - chunk down
+  ---
+  duration_ms: 10.310335
+  type: 'test'
+  ...
+# Subtest: chunk slow
+ok 24 - chunk slow
+  ---
+  duration_ms: 102.130141
+  type: 'test'
+  ...
+# Subtest: chunk redirect
+ok 25 - chunk redirect
+  ---
+  duration_ms: 8.325858
+  type: 'test'
+  ...
+# Subtest: chunk bad
+ok 26 - chunk bad
+  ---
+  duration_ms: 2.103132
+  type: 'test'
+  ...
+# Subtest: chunk large
+ok 27 - chunk large
+  ---
+  duration_ms: 4.640286
+  type: 'test'
+  ...
+# Subtest: chunk missing
+ok 28 - chunk missing
+  ---
+  duration_ms: 2.430226
+  type: 'test'
+  ...
+# Subtest: chunk corrupt
+ok 29 - chunk corrupt
+  ---
+  duration_ms: 2.651737
+  type: 'test'
+  ...
+# Subtest: health is public, sessions require configured credentials
+ok 30 - health is public, sessions require configured credentials
+  ---
+  duration_ms: 115.010811
+  type: 'test'
+  ...
+# Subtest: normalize Release token and retain build on lookup
+ok 31 - normalize Release token and retain build on lookup
+  ---
+  duration_ms: 34.939845
+  type: 'test'
+  ...
+# Subtest: reject missing build
+ok 32 - reject missing build
+  ---
+  duration_ms: 6.815413
+  type: 'test'
+  ...
+# Subtest: reject truncated build
+ok 33 - reject truncated build
+  ---
+  duration_ms: 8.054387
+  type: 'test'
+  ...
+# Subtest: reject suffix build
+ok 34 - reject suffix build
+  ---
+  duration_ms: 7.339649
+  type: 'test'
+  ...
+# Subtest: reject conflicting build
+ok 35 - reject conflicting build
+  ---
+  duration_ms: 7.289566
+  type: 'test'
+  ...
+# Subtest: reject ambiguous build
+ok 36 - reject ambiguous build
+  ---
+  duration_ms: 7.355532
+  type: 'test'
+  ...
+# Subtest: a different owner cannot read, query or close a session
+ok 37 - a different owner cannot read, query or close a session
+  ---
+  duration_ms: 30.673863
+  type: 'test'
+  ...
+# Subtest: interleaved same-owner sessions isolate revisions and teardown
+ok 38 - interleaved same-owner sessions isolate revisions and teardown
+  ---
+  duration_ms: 133.515656
+  type: 'test'
+  ...
+# Subtest: missing or invalid revisions return a full profile
+ok 39 - missing or invalid revisions return a full profile
+  ---
+  duration_ms: 11.7674
+  type: 'test'
+  ...
+# Subtest: batch comparisons preserve order and share a single snapshot
+ok 40 - batch comparisons preserve order and share a single snapshot
+  ---
+  duration_ms: 9.397463
+  type: 'test'
+  ...
+# Subtest: /profile permits the exact byte limit and rejects one extra byte
+ok 41 - /profile permits the exact byte limit and rejects one extra byte
+  ---
+  duration_ms: 7.203257
+  type: 'test'
+  ...
+# Subtest: /profile rejects malformed JSON and unsupported media
+ok 42 - /profile rejects malformed JSON and unsupported media
+  ---
+  duration_ms: 8.028168
+  type: 'test'
+  ...
+# Subtest: /profile/bulk permits the exact byte limit and rejects one extra byte
+ok 43 - /profile/bulk permits the exact byte limit and rejects one extra byte
+  ---
+  duration_ms: 117.842622
+  type: 'test'
+  ...
+# Subtest: /profile/bulk rejects malformed JSON and unsupported media
+ok 44 - /profile/bulk rejects malformed JSON and unsupported media
+  ---
+  duration_ms: 3.949414
+  type: 'test'
+  ...
+# Subtest: standalone service opens, queries and closes a session
+ok 45 - standalone service opens, queries and closes a session
+  ---
+  duration_ms: 599.277971
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1207.62507
