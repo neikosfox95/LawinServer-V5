@@ -4,10 +4,10 @@
 
 V5 starts with a compatibility question. If two matchmaking sessions use different game builds at the same time, can each keep the right build and receive the right profile updates? The project also explores how to accept larger requests on selected routes and keep game content available when a download fails.
 
-**Stage 2 · Local HTTP integration** — [45 passing tests](audit/stage2.tap) · [Server API and evidence](audit/STAGE2.md) · [Development roadmap](#development-roadmap)
+**Stage 3 · Local HTTPS delivery validation** — [69 passing tests](audit/stage3.tap) · [Content setup and evidence](audit/STAGE3.md) · [Server API and evidence](audit/STAGE2.md) · [Development roadmap](#development-roadmap)
 
 > [!IMPORTANT]
-> The single-process Express service supports local session and read-only profile queries using synthetic data. This is a V5 development API. Live client compatibility, external content delivery and production deployment remain unverified.
+> The single-process Express service supports local session and read-only profile queries using synthetic data. Optional CloudDir routes deliver verified assets from a configured HTTPS origin or local fallback. Live client compatibility, external content delivery and production deployment remain unverified.
 
 ## Features and design decisions
 
@@ -32,7 +32,7 @@ The prototype accepts build strings such as `"12.20"`. A number such as `12.2` l
 
 ## Run the tests
 
-Use Git, Node.js 24 and npm. The recorded run used Node.js 24.24.0. Installation needs access to the npm registry. The tests use a temporary directory and an HTTP server on `127.0.0.1` with an automatically assigned port. No Epic account or credentials are required.
+Use Git, Node.js 24, npm and the OpenSSL CLI on Linux. The recorded run used Node.js 24.24.0. Installation needs access to the npm registry. The tests use a temporary directory and an HTTP server on `127.0.0.1` with an automatically assigned port. No Epic account or credentials are required.
 
 ```sh
 git clone https://github.com/neikosfox95/LawinServer-V5.git
@@ -41,7 +41,7 @@ npm ci --ignore-scripts --no-audit
 npm test
 ```
 
-Expect **45 passing tests** including the original 29 baseline cases. To run the service from `audit/` in Bash with a temporary local token, use
+Expect **69 passing tests** including the original 29 baseline cases. To run the service from `audit/` in Bash with a temporary local token, use
 
 ```sh
 export V5_TOKEN="$(node -p 'crypto.randomUUID()')"
@@ -68,6 +68,8 @@ node --test --test-reporter=tap > ../v5-local.tap
 
 The additional [15 HTTP tests](audit/server.test.js) exercise real Express routes and [one process test](audit/smoke.test.js) starts the service independently. See the [Stage 2 results](audit/stage2.tap).
 
+The [24 content tests](audit/content.test.js) cover catalog validation, authenticated retrieval, TLS, failure handling, size ceilings and CLI configuration. See the [Stage 3 results](audit/stage3.tap).
+
 The shared-state test deliberately reproduces a failure in a simplified model. It passes when the second build overwrites the first. The separate session test checks that the proposed design prevents that failure. These results do not establish that a particular upstream release has the defect.
 
 ## Development roadmap
@@ -78,8 +80,8 @@ The following milestones describe the proposed path from standalone tests to a r
 | --- | --- | --- |
 | 1. Establish the baseline | Complete | Publish the prototypes, locked dependencies, regression cases, recorded results and decisions for all five workstreams. |
 | 2. Integrate the server | Complete locally | Record the server source revision. Connect session creation and teardown, normalize build headers, and test profile responses and parser order through real routes. |
-| 3. Validate content delivery | Next | Verify authorized HTTPS origins, trusted paths and digests, realistic asset limits and bounded local reads. Exercise remote and fallback paths with representative assets. |
-| 4. Test concurrent operation | Planned | Add session expiry and atomic shared storage for multiple workers. Verify session isolation across workers, disconnects and retries. |
+| 3. Validate content delivery | Local fixtures passed, live validation pending | Verify authorized HTTPS origins, trusted paths and digests, realistic asset limits and bounded local reads. Exercise remote and fallback paths with representative assets. |
+| 4. Test concurrent operation | Next | Add session expiry and atomic shared storage for multiple workers. Verify session isolation across workers, disconnects and retries. |
 | 5. Review a release candidate | Planned | Repeat the suite in CI against a pinned commit, compare results with the baseline, document regressions and record an acceptance decision for each workstream. |
 
 ## Repository guide

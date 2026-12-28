@@ -1,0 +1,424 @@
+TAP version 13
+# Subtest: negative control shared slot loses A after B
+ok 1 - negative control shared slot loses A after B
+  ---
+  duration_ms: 1.713555
+  type: 'test'
+  ...
+# Subtest: 100 interleaved session reads retain build
+ok 2 - 100 interleaved session reads retain build
+  ---
+  duration_ms: 19.270838
+  type: 'test'
+  ...
+# Subtest: owner, duplicate and closed session checks
+ok 3 - owner, duplicate and closed session checks
+  ---
+  duration_ms: 0.475764
+  type: 'test'
+  ...
+# Subtest: revision 12.19
+ok 4 - revision 12.19
+  ---
+  duration_ms: 0.392521
+  type: 'test'
+  ...
+# Subtest: revision 12.20
+ok 5 - revision 12.20
+  ---
+  duration_ms: 0.286875
+  type: 'test'
+  ...
+# Subtest: revision 12.21
+ok 6 - revision 12.21
+  ---
+  duration_ms: 0.097584
+  type: 'test'
+  ...
+# Subtest: revision 13.00
+ok 7 - revision 13.00
+  ---
+  duration_ms: 0.092757
+  type: 'test'
+  ...
+# Subtest: ambiguous numeric build rejected
+ok 8 - ambiguous numeric build rejected
+  ---
+  duration_ms: 0.138835
+  type: 'test'
+  ...
+# Subtest: bulk 5242879 bytes -> 204
+ok 9 - bulk 5242879 bytes -> 204
+  ---
+  duration_ms: 204.9933
+  type: 'test'
+  ...
+# Subtest: bulk 5242880 bytes -> 204
+ok 10 - bulk 5242880 bytes -> 204
+  ---
+  duration_ms: 101.151127
+  type: 'test'
+  ...
+# Subtest: bulk 5242881 bytes -> 413
+ok 11 - bulk 5242881 bytes -> 413
+  ---
+  duration_ms: 30.201745
+  type: 'test'
+  ...
+# Subtest: regular 102401 bytes -> 413
+ok 12 - regular 102401 bytes -> 413
+  ---
+  duration_ms: 6.047846
+  type: 'test'
+  ...
+# Subtest: bulk 1 bytes -> 400
+ok 13 - bulk 1 bytes -> 400
+  ---
+  duration_ms: 2.263899
+  type: 'test'
+  ...
+# Subtest: manifest ok
+ok 14 - manifest ok
+  ---
+  duration_ms: 13.883778
+  type: 'test'
+  ...
+# Subtest: manifest down
+ok 15 - manifest down
+  ---
+  duration_ms: 5.055188
+  type: 'test'
+  ...
+# Subtest: manifest slow
+ok 16 - manifest slow
+  ---
+  duration_ms: 104.175384
+  type: 'test'
+  ...
+# Subtest: manifest redirect
+ok 17 - manifest redirect
+  ---
+  duration_ms: 4.513557
+  type: 'test'
+  ...
+# Subtest: manifest bad
+ok 18 - manifest bad
+  ---
+  duration_ms: 2.518786
+  type: 'test'
+  ...
+# Subtest: manifest large
+ok 19 - manifest large
+  ---
+  duration_ms: 2.442022
+  type: 'test'
+  ...
+# Subtest: manifest missing
+ok 20 - manifest missing
+  ---
+  duration_ms: 2.378909
+  type: 'test'
+  ...
+# Subtest: manifest corrupt
+ok 21 - manifest corrupt
+  ---
+  duration_ms: 1.923656
+  type: 'test'
+  ...
+# Subtest: chunk ok
+ok 22 - chunk ok
+  ---
+  duration_ms: 1.441373
+  type: 'test'
+  ...
+# Subtest: chunk down
+ok 23 - chunk down
+  ---
+  duration_ms: 2.128348
+  type: 'test'
+  ...
+# Subtest: chunk slow
+ok 24 - chunk slow
+  ---
+  duration_ms: 101.982406
+  type: 'test'
+  ...
+# Subtest: chunk redirect
+ok 25 - chunk redirect
+  ---
+  duration_ms: 3.08913
+  type: 'test'
+  ...
+# Subtest: chunk bad
+ok 26 - chunk bad
+  ---
+  duration_ms: 1.552045
+  type: 'test'
+  ...
+# Subtest: chunk large
+ok 27 - chunk large
+  ---
+  duration_ms: 2.288255
+  type: 'test'
+  ...
+# Subtest: chunk missing
+ok 28 - chunk missing
+  ---
+  duration_ms: 2.207906
+  type: 'test'
+  ...
+# Subtest: chunk corrupt
+ok 29 - chunk corrupt
+  ---
+  duration_ms: 1.668869
+  type: 'test'
+  ...
+# Subtest: configuration rejects unapproved URL forms and invalid catalog entries
+ok 30 - configuration rejects unapproved URL forms and invalid catalog entries
+  ---
+  duration_ms: 27.055855
+  type: 'test'
+  ...
+# Subtest: no provider calls for missing credentials, wrong owner, build, kind or key
+ok 31 - no provider calls for missing credentials, wrong owner, build, kind or key
+  ---
+  duration_ms: 14.483957
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS ok returns verified bytes
+ok 32 - manifest HTTPS ok returns verified bytes
+  ---
+  duration_ms: 27.532961
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS down returns verified bytes
+ok 33 - manifest HTTPS down returns verified bytes
+  ---
+  duration_ms: 11.651156
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS redirect returns verified bytes
+ok 34 - manifest HTTPS redirect returns verified bytes
+  ---
+  duration_ms: 19.21808
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS wrong returns verified bytes
+ok 35 - manifest HTTPS wrong returns verified bytes
+  ---
+  duration_ms: 7.525873
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS oversize returns verified bytes
+ok 36 - manifest HTTPS oversize returns verified bytes
+  ---
+  duration_ms: 7.029249
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS short returns verified bytes
+ok 37 - manifest HTTPS short returns verified bytes
+  ---
+  duration_ms: 6.467598
+  type: 'test'
+  ...
+# Subtest: manifest HTTPS encoded returns verified bytes
+ok 38 - manifest HTTPS encoded returns verified bytes
+  ---
+  duration_ms: 9.380066
+  type: 'test'
+  ...
+# Subtest: manifest untrusted TLS and deadline use verified local data
+ok 39 - manifest untrusted TLS and deadline use verified local data
+  ---
+  duration_ms: 159.28448
+  type: 'test'
+  ...
+# Subtest: manifest refuses missing, corrupt, oversized and symlinked local files
+ok 40 - manifest refuses missing, corrupt, oversized and symlinked local files
+  ---
+  duration_ms: 19.598043
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS ok returns verified bytes
+ok 41 - chunk HTTPS ok returns verified bytes
+  ---
+  duration_ms: 45.628655
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS down returns verified bytes
+ok 42 - chunk HTTPS down returns verified bytes
+  ---
+  duration_ms: 22.231679
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS redirect returns verified bytes
+ok 43 - chunk HTTPS redirect returns verified bytes
+  ---
+  duration_ms: 15.18278
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS wrong returns verified bytes
+ok 44 - chunk HTTPS wrong returns verified bytes
+  ---
+  duration_ms: 26.87709
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS oversize returns verified bytes
+ok 45 - chunk HTTPS oversize returns verified bytes
+  ---
+  duration_ms: 22.116689
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS short returns verified bytes
+ok 46 - chunk HTTPS short returns verified bytes
+  ---
+  duration_ms: 16.388323
+  type: 'test'
+  ...
+# Subtest: chunk HTTPS encoded returns verified bytes
+ok 47 - chunk HTTPS encoded returns verified bytes
+  ---
+  duration_ms: 18.42039
+  type: 'test'
+  ...
+# Subtest: chunk untrusted TLS and deadline use verified local data
+ok 48 - chunk untrusted TLS and deadline use verified local data
+  ---
+  duration_ms: 163.049946
+  type: 'test'
+  ...
+# Subtest: chunk refuses missing, corrupt, oversized and symlinked local files
+ok 49 - chunk refuses missing, corrupt, oversized and symlinked local files
+  ---
+  duration_ms: 33.28899
+  type: 'test'
+  ...
+# Subtest: closing a session during download prevents delivery
+ok 50 - closing a session during download prevents delivery
+  ---
+  duration_ms: 7.223586
+  type: 'test'
+  ...
+# Subtest: configured size ceilings accept exact 4 MiB and 16 MiB local files
+ok 51 - configured size ceilings accept exact 4 MiB and 16 MiB local files
+  ---
+  duration_ms: 79.7043
+  type: 'test'
+  ...
+# Subtest: CLI loads catalog and delivers over trusted HTTPS
+ok 52 - CLI loads catalog and delivers over trusted HTTPS
+  ---
+  duration_ms: 199.441217
+  type: 'test'
+  ...
+# Subtest: partial CLI configuration refuses startup
+ok 53 - partial CLI configuration refuses startup
+  ---
+  duration_ms: 145.769663
+  type: 'test'
+  ...
+# Subtest: health is public, sessions require configured credentials
+ok 54 - health is public, sessions require configured credentials
+  ---
+  duration_ms: 42.294979
+  type: 'test'
+  ...
+# Subtest: normalize Release token and retain build on lookup
+ok 55 - normalize Release token and retain build on lookup
+  ---
+  duration_ms: 14.042224
+  type: 'test'
+  ...
+# Subtest: reject missing build
+ok 56 - reject missing build
+  ---
+  duration_ms: 2.908022
+  type: 'test'
+  ...
+# Subtest: reject truncated build
+ok 57 - reject truncated build
+  ---
+  duration_ms: 3.90046
+  type: 'test'
+  ...
+# Subtest: reject suffix build
+ok 58 - reject suffix build
+  ---
+  duration_ms: 3.120186
+  type: 'test'
+  ...
+# Subtest: reject conflicting build
+ok 59 - reject conflicting build
+  ---
+  duration_ms: 3.46803
+  type: 'test'
+  ...
+# Subtest: reject ambiguous build
+ok 60 - reject ambiguous build
+  ---
+  duration_ms: 3.072456
+  type: 'test'
+  ...
+# Subtest: a different owner cannot read, query or close a session
+ok 61 - a different owner cannot read, query or close a session
+  ---
+  duration_ms: 14.031246
+  type: 'test'
+  ...
+# Subtest: interleaved same-owner sessions isolate revisions and teardown
+ok 62 - interleaved same-owner sessions isolate revisions and teardown
+  ---
+  duration_ms: 87.229332
+  type: 'test'
+  ...
+# Subtest: missing or invalid revisions return a full profile
+ok 63 - missing or invalid revisions return a full profile
+  ---
+  duration_ms: 6.612953
+  type: 'test'
+  ...
+# Subtest: batch comparisons preserve order and share a single snapshot
+ok 64 - batch comparisons preserve order and share a single snapshot
+  ---
+  duration_ms: 6.019464
+  type: 'test'
+  ...
+# Subtest: /profile permits the exact byte limit and rejects one extra byte
+ok 65 - /profile permits the exact byte limit and rejects one extra byte
+  ---
+  duration_ms: 5.548829
+  type: 'test'
+  ...
+# Subtest: /profile rejects malformed JSON and unsupported media
+ok 66 - /profile rejects malformed JSON and unsupported media
+  ---
+  duration_ms: 4.023843
+  type: 'test'
+  ...
+# Subtest: /profile/bulk permits the exact byte limit and rejects one extra byte
+ok 67 - /profile/bulk permits the exact byte limit and rejects one extra byte
+  ---
+  duration_ms: 119.804943
+  type: 'test'
+  ...
+# Subtest: /profile/bulk rejects malformed JSON and unsupported media
+ok 68 - /profile/bulk rejects malformed JSON and unsupported media
+  ---
+  duration_ms: 3.499958
+  type: 'test'
+  ...
+# Subtest: standalone service opens, queries and closes a session
+ok 69 - standalone service opens, queries and closes a session
+  ---
+  duration_ms: 307.420285
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1710.7295

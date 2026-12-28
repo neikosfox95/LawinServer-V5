@@ -18,7 +18,7 @@ function readBuild(req) {
   return normalize(raw)
 }
 
-function createApp({accounts, profiles = new Map()}) {
+function createApp({deliver, accounts, profiles = new Map()}) {
   // Each key is a server-configured bearer token, never an account supplied in JSON.
   if (!(accounts instanceof Map) || !accounts.size ||
       [...accounts].some(([key, owner]) => typeof key !== 'string' || !/^\S+$/.test(key) ||
@@ -43,6 +43,26 @@ function createApp({accounts, profiles = new Map()}) {
       return res.status(404).json({error:'Session unavailable'})
     }
     next()
+  }
+
+  if (deliver) {
+    app.get(path + '/CloudDir/:kind/:asset', loadSession, async (req, res) => {
+      try {
+        const result = await deliver(res.locals.build, req.params.kind, req.params.asset)
+        if (!result) return res.sendStatus(404)
+        // The session may have closed during remote I/O.
+        try {
+          sessions.lookup(req.params.id, res.locals.owner)
+        } catch {
+          return res.sendStatus(404)
+        }
+        res.set('X-Content-Source', result.source)
+        res.set('X-Content-Type-Options', 'nosniff')
+        res.type('application/octet-stream').send(result.data)
+      } catch {
+        res.status(502).json({error:'Content unavailable'})
+      }
+    })
   }
 
   function query(res, revision) {
@@ -100,7 +120,17 @@ if (require.main === module) {
   const token = process.env.V5_TOKEN
   if (!token) throw Error('Set V5_TOKEN before starting the local server')
   const port = Number(process.env.PORT ?? 3000)
+  const {V5_CATALOG, V5_ORIGIN, V5_ASSET_ROOT} = process.env
+  let deliver
+  if (V5_CATALOG || V5_ORIGIN || V5_ASSET_ROOT) {
+    if (!V5_CATALOG || !V5_ORIGIN || !V5_ASSET_ROOT) throw Error('Incomplete content configuration')
+    deliver = require('./content').createDelivery({
+      origin:V5_ORIGIN, root:V5_ASSET_ROOT,
+      assets:JSON.parse(require('node:fs').readFileSync(V5_CATALOG,'utf8'))
+    })
+  }
   const app = createApp({
+    deliver,
     accounts:new Map([[token,'local']]),
     profiles:new Map([['local',{rvn:7,commandRevision:9,items:{}}]])
   })
