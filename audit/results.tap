@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: negative control shared slot loses A after B
+ok 1 - negative control shared slot loses A after B
+  ---
+  duration_ms: 1.023224
+  type: 'test'
+  ...
+# Subtest: 100 interleaved session reads retain build
+ok 2 - 100 interleaved session reads retain build
+  ---
+  duration_ms: 12.066093
+  type: 'test'
+  ...
+# Subtest: owner, duplicate and closed session checks
+ok 3 - owner, duplicate and closed session checks
+  ---
+  duration_ms: 2.397848
+  type: 'test'
+  ...
+# Subtest: revision 12.19
+ok 4 - revision 12.19
+  ---
+  duration_ms: 0.304881
+  type: 'test'
+  ...
+# Subtest: revision 12.20
+ok 5 - revision 12.20
+  ---
+  duration_ms: 0.177342
+  type: 'test'
+  ...
+# Subtest: revision 12.21
+ok 6 - revision 12.21
+  ---
+  duration_ms: 0.119276
+  type: 'test'
+  ...
+# Subtest: revision 13.00
+ok 7 - revision 13.00
+  ---
+  duration_ms: 0.060389
+  type: 'test'
+  ...
+# Subtest: ambiguous numeric build rejected
+ok 8 - ambiguous numeric build rejected
+  ---
+  duration_ms: 0.134839
+  type: 'test'
+  ...
+# Subtest: bulk 5242879 bytes -> 204
+ok 9 - bulk 5242879 bytes -> 204
+  ---
+  duration_ms: 161.77317
+  type: 'test'
+  ...
+# Subtest: bulk 5242880 bytes -> 204
+ok 10 - bulk 5242880 bytes -> 204
+  ---
+  duration_ms: 134.219012
+  type: 'test'
+  ...
+# Subtest: bulk 5242881 bytes -> 413
+ok 11 - bulk 5242881 bytes -> 413
+  ---
+  duration_ms: 48.263788
+  type: 'test'
+  ...
+# Subtest: regular 102401 bytes -> 413
+ok 12 - regular 102401 bytes -> 413
+  ---
+  duration_ms: 10.877644
+  type: 'test'
+  ...
+# Subtest: bulk 1 bytes -> 400
+ok 13 - bulk 1 bytes -> 400
+  ---
+  duration_ms: 3.416539
+  type: 'test'
+  ...
+# Subtest: manifest ok
+ok 14 - manifest ok
+  ---
+  duration_ms: 15.731216
+  type: 'test'
+  ...
+# Subtest: manifest down
+ok 15 - manifest down
+  ---
+  duration_ms: 9.866417
+  type: 'test'
+  ...
+# Subtest: manifest slow
+ok 16 - manifest slow
+  ---
+  duration_ms: 108.149476
+  type: 'test'
+  ...
+# Subtest: manifest redirect
+ok 17 - manifest redirect
+  ---
+  duration_ms: 7.170148
+  type: 'test'
+  ...
+# Subtest: manifest bad
+ok 18 - manifest bad
+  ---
+  duration_ms: 3.943881
+  type: 'test'
+  ...
+# Subtest: manifest large
+ok 19 - manifest large
+  ---
+  duration_ms: 8.607085
+  type: 'test'
+  ...
+# Subtest: manifest missing
+ok 20 - manifest missing
+  ---
+  duration_ms: 5.462221
+  type: 'test'
+  ...
+# Subtest: manifest corrupt
+ok 21 - manifest corrupt
+  ---
+  duration_ms: 4.701681
+  type: 'test'
+  ...
+# Subtest: chunk ok
+ok 22 - chunk ok
+  ---
+  duration_ms: 1.996624
+  type: 'test'
+  ...
+# Subtest: chunk down
+ok 23 - chunk down
+  ---
+  duration_ms: 5.18007
+  type: 'test'
+  ...
+# Subtest: chunk slow
+ok 24 - chunk slow
+  ---
+  duration_ms: 104.330485
+  type: 'test'
+  ...
+# Subtest: chunk redirect
+ok 25 - chunk redirect
+  ---
+  duration_ms: 5.368092
+  type: 'test'
+  ...
+# Subtest: chunk bad
+ok 26 - chunk bad
+  ---
+  duration_ms: 4.61656
+  type: 'test'
+  ...
+# Subtest: chunk large
+ok 27 - chunk large
+  ---
+  duration_ms: 40.41132
+  type: 'test'
+  ...
+# Subtest: chunk missing
+ok 28 - chunk missing
+  ---
+  duration_ms: 10.707733
+  type: 'test'
+  ...
+# Subtest: chunk corrupt
+ok 29 - chunk corrupt
+  ---
+  duration_ms: 8.339577
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1030.333915
